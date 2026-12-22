@@ -263,6 +263,7 @@ html.staged .fig-ph img,html.staged .fig-ph .badge{visibility:hidden}
 [dir=ltr] .rail-line::after{left:-5px}
 @media(max-width:1000px){ .pwrap{grid-template-columns:1fr} .rail{display:none} }
 @media(max-width:1000px){
+  #contact .fig-ph{display:none}
   html.mfig .stage{display:block!important}
   html.mfig #hero .figure{aspect-ratio:4/5}
   html.mfig .stage .sf{aspect-ratio:4/5}
@@ -404,6 +405,8 @@ html.staged .fig-ph img,html.staged .fig-ph .badge{visibility:hidden}
 .mq span{font-weight:900;font-size:15px;padding-inline:15px;white-space:nowrap;display:block}
 .mq i{font-style:normal;opacity:.45;font-size:13px}
 @keyframes mqmove{to{transform:translateX(-50%)}}
+[dir=rtl] .mq .track{animation-name:mqmoveR}
+@keyframes mqmoveR{to{transform:translateX(50%)}}
 
 /* ---------------- reveal ---------------- */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .55s cubic-bezier(.2,.9,.3,1)}
@@ -741,18 +744,25 @@ var MQ = [
 function buildMarquee(el){
   if(!el) return;
   var track = document.createElement("div"); track.className = "track";
-  for(var g=0; g<2; g++){
-    var group = document.createElement("div");
-    group.style.display = "flex"; group.style.flex = "none";
+  function group(){
+    var g = document.createElement("div");
+    g.style.display = "flex"; g.style.flex = "none";
     MQ.forEach(function(pair){
       var s = document.createElement("span");
       s.textContent = pair[0]; s.dataset.en = pair[1];
       var sep = document.createElement("i"); sep.textContent = "◆";
-      group.appendChild(s); group.appendChild(sep);
+      g.appendChild(s); g.appendChild(sep);
     });
-    track.appendChild(group);
+    return g;
   }
+  var first = group();
+  track.appendChild(first);
   el.appendChild(track);
+  var vw = Math.max(el.clientWidth || 0, window.innerWidth || 0, 2560);
+  var gw = first.getBoundingClientRect().width || 0;
+  var reps = gw > 0 ? Math.ceil(vw / gw) : 1;
+  for(var k = 1; k < reps; k++){ track.insertBefore(group(), first); }
+  track.appendChild(first.cloneNode(true));
 }
 buildMarquee(document.getElementById("mq1"));
 buildMarquee(document.getElementById("mq2"));
