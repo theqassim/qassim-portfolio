@@ -2012,8 +2012,8 @@ syncPickers();
    plain generic placeholder, still in the capsule. */
 var nameInput=$("#mlName"),nameField=$("#nameField"),nameMeasure=$("#nameMeasure");
 var nameSentence=nameField?nameField.closest(".sentence"):null;
-var nameExamples={en:["your name","Alex","Sara","Omar","Maya"],
-                  ar:["اسمك","أحمد","سارة","عمر","مريم"]};
+var nameExamples={en:["your name","Ahmed","Mohamed","Omar","Youssef"],
+                  ar:["اسمك","أحمد","محمد","عمر","يوسف"]};
 var nameExampleIndex=0,nameCharCount=0,nameDeleting=true,nameTimer=null;
 var nameCurrentWord="",nameFieldVisible=!("IntersectionObserver" in window);
 function nameGeneric(){return LANG==="ar"?"اسمك":"your name";}
