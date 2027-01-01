@@ -482,7 +482,37 @@ html[data-theme="light"] .wword{color:#241b45}
 .cform{gap:32px;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
 .columns>*{min-width:0}
 .sentence{letter-spacing:-.012em;font-size:clamp(25px,3vw,43px);font-weight:500;line-height:1.62}
-.sentence input{border:0;border-bottom:2px solid var(--accent);max-width:100%;color:var(--accent);font:inherit;letter-spacing:inherit;background:transparent;border-radius:0;padding:0 .1em;line-height:1.3;min-height:44px}
+/* the name blank is a little signature capsule inside the sentence:
+   dashed glass while empty, a solid violet chip once it holds a name.
+   Its width is set from a hidden mirror so it grows with the text (and
+   with each typed example name) instead of sitting there as a big box. */
+.nameField{position:relative;display:inline-flex;align-items:center;gap:.28em;max-width:100%;min-height:1.52em;margin-inline:.06em;padding:.1em .5em .16em .42em;vertical-align:-.24em;border:1.5px dashed color-mix(in srgb,var(--accent) 58%,transparent);border-radius:999px;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 17%,transparent),color-mix(in srgb,var(--panel) 72%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 28px -18px var(--accent);cursor:text;overflow:hidden;transition:background .35s ease,border-color .25s ease,box-shadow .35s ease,transform .3s cubic-bezier(.34,1.45,.4,1)}
+.nameField:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 34%,rgba(255,255,255,.2) 50%,transparent 66%);transform:translateX(-130%);pointer-events:none}
+.nameField:after{content:"";position:absolute;inset-inline:.58em;bottom:.17em;height:3px;border-radius:99px;background:repeating-linear-gradient(90deg,var(--accent) 0 7px,transparent 7px 13px);opacity:.5;animation:nameDashes 1.15s linear infinite;pointer-events:none}
+@keyframes nameDashes{to{background-position:13px 0}}
+.nameField:hover{border-color:color-mix(in srgb,var(--accent) 82%,transparent);transform:translateY(-1px) rotate(-.35deg)}
+.nameField:focus-within{border-color:var(--accent);background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 28%,transparent),color-mix(in srgb,var(--panel) 82%,transparent));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 32%,transparent),0 18px 36px -16px var(--accent),inset 0 1px 0 rgba(255,255,255,.18);transform:translateY(-2px) rotate(-.45deg)}
+.nameField:focus-within:before{animation:nameShine .9s ease}
+.nameField:focus-within:after{opacity:1}
+@keyframes nameShine{to{transform:translateX(130%)}}
+.nameField svg{position:relative;z-index:1;flex:none;width:.58em;height:.58em;color:var(--accent)}
+.nameField:focus-within .namePen{animation:namePenWiggle .65s ease}
+@keyframes namePenWiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg) translateY(-1px)}62%{transform:rotate(9deg)}}
+.nameCheck{position:absolute;inset-inline-start:.42em;top:50%;opacity:0;transform:translateY(-50%) scale(.35) rotate(-24deg);transition:opacity .22s ease,transform .34s cubic-bezier(.34,1.65,.4,1)}
+.sentence input{position:relative;z-index:1;border:0;outline:0;min-width:0;max-width:100%;color:var(--accent);font:inherit;font-size:.94em;font-weight:750;letter-spacing:inherit;background:transparent;border-radius:0;padding:0;margin:0;line-height:1.25;min-height:44px;caret-color:var(--accent);transition:width .24s cubic-bezier(.34,1.25,.4,1),color .25s ease}
+.sentence input:focus-visible{outline:0}
+.nameMeasure{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;white-space:pre;font:inherit;font-size:.94em;font-weight:750;letter-spacing:inherit;line-height:1.25}
+.nameField.hasValue{border-color:transparent;border-style:solid;background:linear-gradient(120deg,#7c4dff,#5636b4);box-shadow:0 18px 36px -16px rgba(124,77,255,.78),inset 0 1px 0 rgba(255,255,255,.34)}
+.nameField.hasValue:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 38%,transparent),0 20px 40px -16px rgba(124,77,255,.85),inset 0 1px 0 rgba(255,255,255,.34)}
+.nameField.hasValue:after{background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 7px,transparent 7px 13px);opacity:.75}
+.nameField.hasValue svg{color:#fff}
+.nameField.hasValue .namePen{opacity:0;transform:scale(.5) rotate(18deg)}
+.namePen{transition:opacity .2s ease,transform .3s cubic-bezier(.34,1.45,.4,1)}
+.nameField.hasValue .nameCheck{opacity:1;transform:translateY(-50%) scale(1) rotate(0)}
+.nameField.hasValue input{color:#fff;caret-color:#fff}
+html[data-theme="light"] .nameField{background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 12%,#fff),rgba(255,255,255,.72));box-shadow:inset 0 1px 0 #fff,0 14px 30px -20px var(--accent)}
+html[data-theme="light"] .nameField:focus-within{background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 18%,#fff),rgba(255,255,255,.88))}
+html[data-theme="light"] .nameField.hasValue{background:linear-gradient(120deg,#7c4dff,#5636b4)}
 /* contact choices: no dropdown, no sheet — every option is a visible
    tappable card right in the form. Selected = violet gradient + check,
    unselected = quiet glass outline. One tap, done. */
@@ -522,8 +552,8 @@ html[data-theme="light"] .wword{color:#241b45}
   .chipIco svg{width:19px;height:19px}
   .chipCheck{width:20px;height:20px}
 }
-@media(prefers-reduced-motion:reduce){.chip,.chipIco,.chipCheck,.chipCheck svg{transition:none}.chip:hover{transform:none}}
-.sentence input::placeholder{color:var(--soft);opacity:1}
+@media(prefers-reduced-motion:reduce){.chip,.chipIco,.chipCheck,.chipCheck svg,.nameField,.nameField:before,.nameField:after,.nameField svg,.sentence input{transition:none;animation:none}.chip:hover,.nameField:hover,.nameField:focus-within{transform:none}}
+.sentence input::placeholder{color:color-mix(in srgb,var(--accent) 68%,var(--soft));opacity:.92;font-weight:650}
 .more span{color:var(--soft);margin-bottom:10px;display:block}
 .more textarea{resize:vertical;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 70%,transparent);width:100%;min-height:104px;color:var(--fg);font:inherit;border-radius:14px;padding:14px 18px;display:block}
 .note{max-width:56ch;font-size:16px}
@@ -862,7 +892,8 @@ html[dir="rtl"] .trole{font-family:var(--display);font-weight:700;font-size:17.5
 html[dir="rtl"] .tplace{font-weight:500}
 html[dir="rtl"] .cinner h2{line-height:1.28}
 html[dir="rtl"] .sentence{font-family:var(--display);font-weight:700;line-height:1.6}
-html[dir="rtl"] .sentence input{line-height:1.45}
+html[dir="rtl"] .sentence input{line-height:1.32}
+html[dir="rtl"] .nameMeasure{line-height:1.32}
 html[dir="rtl"] .pickQ{font-weight:700;line-height:1.4}
 html[dir="rtl"] .sentDot{display:none}
 html[dir="rtl"] .chip{font-family:var(--body);font-weight:500;line-height:1.45}
@@ -1156,7 +1187,7 @@ html[dir="rtl"] .stackSub{line-height:1.78}
     <div class="columns">
       <form class="cform" id="cform" autocomplete="off">
         <div class="sentence">Hi Qassim, I’m
-          <input id="mlName" type="text" placeholder="your name" style="width:9ch" maxlength="60" aria-label="Your name" /><span class="sentDot">.</span>
+          <label class="nameField" id="nameField" for="mlName"><svg class="namePen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><svg class="nameCheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.8l5 5L19.5 6.8"/></svg><input id="mlName" type="text" placeholder="your name" maxlength="60" aria-label="Your name" autocomplete="name" autocapitalize="words" enterkeyhint="next" spellcheck="false" /><span class="nameMeasure" id="nameMeasure" aria-hidden="true"></span></label><span class="sentDot">.</span>
         </div>
         <div class="pickGroup" id="mlNeed" data-value="a point-of-sale system">
           <p class="pickQ" id="mlNeedQ" data-step="1">What do you need?</p>
@@ -1973,6 +2004,120 @@ $$(".pickGroup").forEach(function(group){
   });
 });
 syncPickers();
+
+/* the name capsule: example names type and erase themselves in the
+   placeholder while the field is empty and on screen; the capsule is
+   measured from a hidden mirror, so it grows with a real name too and
+   turns solid violet once one is written. Reduced motion keeps the
+   plain generic placeholder, still in the capsule. */
+var nameInput=$("#mlName"),nameField=$("#nameField"),nameMeasure=$("#nameMeasure");
+var nameSentence=nameField?nameField.closest(".sentence"):null;
+var nameExamples={en:["your name","Alex","Sara","Omar","Maya"],
+                  ar:["اسمك","أحمد","سارة","عمر","مريم"]};
+var nameExampleIndex=0,nameCharCount=0,nameDeleting=true,nameTimer=null;
+var nameCurrentWord="",nameFieldVisible=!("IntersectionObserver" in window);
+function nameGeneric(){return LANG==="ar"?"اسمك":"your name";}
+function sizeNameField(text){
+  if(!nameInput||!nameField||!nameMeasure)return;
+  var shown=nameInput.value||text||nameCurrentWord||nameInput.placeholder||nameGeneric();
+  nameMeasure.textContent=shown||" ";
+  var fontSize=parseFloat(window.getComputedStyle(nameInput).fontSize)||25;
+  var desired=nameMeasure.scrollWidth+4;
+  var min=fontSize*2.15;
+  var sentenceWidth=nameSentence?nameSentence.clientWidth:window.innerWidth;
+  var max=Math.max(min,sentenceWidth-fontSize*1.65);
+  nameInput.style.width=Math.ceil(Math.max(min,Math.min(desired,max)))+"px";
+  nameField.classList.toggle("hasValue",!!nameInput.value.trim());
+}
+function stopNameTyping(){
+  if(nameTimer){window.clearTimeout(nameTimer);nameTimer=null;}
+}
+function scheduleNameTyping(delay){
+  stopNameTyping();
+  if(reduced||!nameInput||nameInput.value||!nameFieldVisible||document.hidden)return;
+  nameTimer=window.setTimeout(stepNameTyping,delay);
+}
+function resetNameField(){
+  if(!nameInput)return;
+  stopNameTyping();
+  nameExampleIndex=0;
+  nameCurrentWord=nameGeneric();
+  nameCharCount=Array.from(nameCurrentWord).length;
+  nameDeleting=true;
+  nameInput.placeholder=nameCurrentWord;
+  sizeNameField(nameCurrentWord);
+  scheduleNameTyping(1900);
+}
+function stepNameTyping(){
+  nameTimer=null;
+  if(!nameInput||nameInput.value||!nameFieldVisible||document.hidden)return;
+  var words=nameExamples[LANG]||nameExamples.en;
+  var word=words[nameExampleIndex%words.length];
+  var letters=Array.from(word);
+  if(nameDeleting){
+    nameCharCount--;
+    if(nameCharCount<=0){
+      nameExampleIndex=(nameExampleIndex+1)%words.length;
+      nameCurrentWord=words[nameExampleIndex];
+      nameCharCount=0;
+      nameDeleting=false;
+      nameInput.placeholder="";
+      sizeNameField(nameCurrentWord);
+      scheduleNameTyping(280);
+      return;
+    }
+    nameCurrentWord=word;
+    nameInput.placeholder=letters.slice(0,nameCharCount).join("");
+    sizeNameField(word);
+    scheduleNameTyping(52);
+  }else{
+    nameCurrentWord=word;
+    nameCharCount++;
+    nameInput.placeholder=letters.slice(0,nameCharCount).join("");
+    sizeNameField(word);
+    if(nameCharCount>=letters.length){
+      nameDeleting=true;
+      scheduleNameTyping(1550);
+    }else{
+      scheduleNameTyping(92);
+    }
+  }
+}
+function nameFieldLanguage(){
+  resetNameField();
+  window.requestAnimationFrame(function(){sizeNameField();});
+}
+if(nameInput&&nameField){
+  nameInput.addEventListener("input",function(){
+    stopNameTyping();
+    sizeNameField();
+    if(!nameInput.value)resetNameField();
+  });
+  nameInput.addEventListener("focus",function(){
+    nameFieldVisible=true;
+    sizeNameField();
+    if(!nameInput.value&&!nameTimer)scheduleNameTyping(1100);
+  });
+  nameInput.addEventListener("blur",function(){sizeNameField();});
+  window.addEventListener("resize",function(){sizeNameField();});
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden)stopNameTyping();
+    else if(!nameInput.value)scheduleNameTyping(800);
+  });
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      nameFieldVisible=!!(entries[0]&&entries[0].isIntersecting);
+      if(nameFieldVisible){
+        sizeNameField();
+        if(!nameInput.value&&!nameTimer)scheduleNameTyping(900);
+      }else{
+        stopNameTyping();
+      }
+    },{threshold:.35}).observe(nameField);
+  }
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){sizeNameField();});
+  resetNameField();
+}
 
 /* mad-libs contact */
 function madlibText(){
@@ -3029,7 +3174,7 @@ function i18nCapture(){
     acceptNode:function(n){
       var el=n.parentElement;
       if(!el||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
-      if(el.closest("script,style,#statement,#buddyCaption,.langBtn"))return NodeFilter.FILTER_REJECT;
+      if(el.closest("script,style,#statement,#buddyCaption,.langBtn,.nameMeasure"))return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     }});
   var node;
@@ -3037,6 +3182,7 @@ function i18nCapture(){
   $$("[placeholder],[aria-label],[title],[alt]").forEach(function(el){
     if(el.closest(".langBtn")||el.id==="buddyMute")return;
     ["placeholder","aria-label","title","alt"].forEach(function(a){
+      if(el.id==="mlName"&&a==="placeholder")return; /* typed examples own it */
       if(el.hasAttribute(a)&&el.getAttribute(a))i18nAttrs.push({el:el,attr:a,en:el.getAttribute(a)});
     });
   });
@@ -3066,6 +3212,7 @@ function applyLang(next,user,speakDelay){
     el.setAttribute("data-text",ar?(AR[en]||en):en);
   });
   syncPickers();
+  nameFieldLanguage();
   buildStatement();
   buddyZones.forEach(function(z){
     z.line=ar?(buddyZonesAr[z.id]||z.lineEn):z.lineEn;
